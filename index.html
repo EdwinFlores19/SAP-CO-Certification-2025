@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Definitiva para la Certificación SAP CO (Controlling)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles & Configuration -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        /* Animación para el acordeón */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sap-blue': '#00549F',
+                        'sap-gold': '#F0AB00',
+                        'accent-green': '#1D8A5A',
+                        'accent-orange': '#E76500',
+                        'light-gray': '#F3F4F6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800 smooth-scroll">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg class="h-8 w-8 text-sap-blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.59L7.41 14H10v-4H7.41L11 6.41V9h2v6h-2v2.59zM13 9v6h3.59L13 18.59V16h-2v-4h2V9h3.59L13 11.59V9z"/></svg>
+                <span class="font-bold text-xl text-sap-blue">SAP CO Expert</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#que-es-sap-co" class="text-gray-600 hover:text-sap-blue transition duration-300">¿Qué es SAP CO?</a>
+                <a href="#ruta-aprendizaje" class="text-gray-600 hover:text-sap-blue transition duration-300">Ruta de Aprendizaje</a>
+                <a href="#recursos" class="text-gray-600 hover:text-sap-blue transition duration-300">Recursos</a>
+                <a href="#faq" class="text-gray-600 hover:text-sap-blue transition duration-300">FAQ</a>
+                <a href="#contacto" class="bg-accent-orange text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition duration-300 font-semibold">Contactar</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#que-es-sap-co" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light-gray">¿Qué es SAP CO?</a>
+            <a href="#ruta-aprendizaje" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light-gray">Ruta de Aprendizaje</a>
+            <a href="#recursos" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light-gray">Recursos</a>
+            <a href="#faq" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light-gray">FAQ</a>
+            <a href="#contacto" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light-gray">Contactar</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="bg-light-gray">
+            <div class="container mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-sap-blue leading-tight mb-4">Conviértete en Consultor Certificado SAP CO</h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8">Todo lo que necesitas saber para dominar SAP Controlling y certificarte oficialmente en S/4HANA.</p>
+                    <a href="#ruta-aprendizaje" class="bg-sap-blue text-white px-8 py-4 rounded-full hover:bg-opacity-90 transition duration-300 font-bold text-lg inline-block shadow-lg">Empieza tu ruta hacia la certificación</a>
+                </div>
+                <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
+                    <img src="https://placehold.co/500x400/00549F/FFFFFF?text=SAP+CO+Dashboard&font=inter" alt="Dashboard de SAP Controlling con KPIs financieros" class="rounded-lg shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ¿Qué es SAP CO y por qué certificarte? -->
+        <section id="que-es-sap-co" class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">¿Qué es SAP CO y por qué es clave para tu carrera?</h2>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto">Entiende el poder del Controlling y cómo la certificación puede impulsar tu perfil profesional.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-sap-blue mb-4">El cerebro financiero de la empresa</h3>
+                    <p class="mb-4 text-gray-700"><strong>SAP CO (Controlling)</strong> es el módulo de SAP que gestiona los procesos de control de gestión. Su función principal es planificar, reportar y monitorizar los costos y beneficios de la organización para la toma de decisiones internas.</p>
+                    <p class="mb-4 text-gray-700">Mientras que <strong>SAP FI (Finanzas)</strong> se enfoca en la contabilidad externa (balances, informes legales), <strong>SAP CO</strong> se centra en la contabilidad interna, proporcionando una visión detallada de la rentabilidad y el rendimiento.</p>
+                    <div class="bg-blue-50 border-l-4 border-sap-blue p-4 rounded-r-lg mt-6">
+                        <p class="font-semibold">FI y CO: Dos caras de la misma moneda.</p>
+                        <p class="text-sm text-gray-600">Ambos módulos están estrechamente integrados. Los datos de FI alimentan a CO, creando una fuente única y fiable de información financiera para toda la empresa.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-xl border">
+                    <h3 class="text-2xl font-semibold text-accent-green mb-4">Beneficios de la Certificación</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-accent-green mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div><strong>Reconocimiento Global:</strong> Valida tus habilidades a nivel internacional y demuestra tu expertise en S/4HANA.</div>
+                        </li>
+                        <li class="flex items-start">
+                             <svg class="w-6 h-6 text-accent-green mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                            <div><strong>Mejores Oportunidades Laborales:</strong> Accede a roles de consultor, analista senior o líder de proyectos con salarios más competitivos.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-accent-green mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 16v-2m8-8h2M4 12H2m15.364 6.364l1.414 1.414M4.222 4.222l1.414 1.414m12.728 0l-1.414 1.414M5.636 18.364l-1.414 1.414M12 16a4 4 0 100-8 4 4 0 000 8z"></path></svg>
+                            <div><strong>Dominio de S/4HANA:</strong> Adquiere conocimientos profundos sobre las últimas innovaciones en controlling, como el Universal Journal.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Detalles de la Certificación -->
+        <section id="certificacion" class="bg-light-gray py-20">
+            <div class="container mx-auto px-6">
+                <div class="bg-sap-blue text-white p-8 md:p-12 rounded-lg shadow-2xl text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">La Certificación Oficial SAP CO</h2>
+                    <p class="text-sap-gold font-semibold text-xl mb-2">SAP Certified Application Associate - Management Accounting with SAP S/4HANA</p>
+                    <p class="text-2xl font-bold mb-6">Código del Examen: C_TS4CO_2023 <span class="text-sm font-normal">(o la versión más reciente)</span></p>
+                    
+                    <div class="grid md:grid-cols-4 gap-8 mt-8 text-lg">
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <p class="font-bold text-2xl">Associate</p>
+                            <p class="text-gray-200">Nivel</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <p class="font-bold text-2xl">80</p>
+                            <p class="text-gray-200">Preguntas</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <p class="font-bold text-2xl">180 min</p>
+                            <p class="text-gray-200">Duración</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <p class="font-bold text-2xl">~62%</p>
+                            <p class="text-gray-200">Nota de corte</p>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-gray-300">Idiomas disponibles: Inglés, Alemán, Español, y otros.</p>
+                    <a href="https://training.sap.com/certification/c_ts4co_2023" target="_blank" rel="noopener noreferrer" class="mt-8 bg-sap-gold text-sap-blue px-8 py-3 rounded-full hover:opacity-90 transition duration-300 font-bold text-lg inline-block shadow-lg">Ver en SAP Training</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Requisitos y Perfil Ideal -->
+        <section class="container mx-auto px-6 py-20">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">¿Es esta certificación para ti?</h2>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto">Conoce los requisitos y el perfil ideal para tener éxito.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg border">
+                    <h3 class="text-2xl font-semibold text-sap-blue mb-4">Perfil Ideal</h3>
+                     <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-green mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Contadores y profesionales de finanzas.</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-green mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Analistas de costos y controllers.</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-green mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Consultores ERP o de otros módulos SAP (FI, MM).</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-green mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Estudiantes o recién graduados con interés en finanzas y tecnología.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border">
+                    <h3 class="text-2xl font-semibold text-sap-blue mb-4">Conocimientos Previos Recomendados</h3>
+                    <p class="text-gray-700 mb-4">Aunque no es estrictamente obligatorio, tener una base sólida en estas áreas te dará una gran ventaja:</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-orange mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>Fundamentos de contabilidad de costos y de gestión.</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-orange mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8-2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>Conceptos de estructuras organizativas empresariales.</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 text-accent-orange mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8-2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>Comprensión básica de los procesos de negocio (compras, ventas, producción).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. Ruta de aprendizaje recomendada -->
+        <section id="ruta-aprendizaje" class="bg-light-gray py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Tu Ruta de Aprendizaje hacia el Éxito</h2>
+                    <p class="text-gray-600 mt-4 max-w-3xl mx-auto">Sigue este plan paso a paso para una preparación completa y estructurada.</p>
+                </div>
+                <div class="relative">
+                    <!-- Línea de tiempo vertical -->
+                    <div class="hidden md:block absolute border-l-4 border-sap-blue h-full left-1/2 -ml-0.5"></div>
+                    
+                    <!-- Etapa 1 -->
+                    <div class="mb-8 flex md:justify-between items-center w-full md:flex-row-reverse">
+                        <div class="md:w-5/12"></div>
+                        <div class="z-10 flex items-center bg-sap-blue shadow-xl w-10 h-10 rounded-full">
+                            <h1 class="mx-auto text-white font-semibold text-lg">1</h1>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg md:w-5/12">
+                            <h3 class="font-bold text-lg text-sap-blue mb-2">Fundamentos de SAP S/4HANA</h3>
+                            <p class="text-sm text-gray-600">Familiarízate con la interfaz Fiori, el Universal Journal y la arquitectura general de S/4HANA.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Etapa 2 -->
+                    <div class="mb-8 flex md:justify-between items-center w-full">
+                        <div class="md:w-5/12"></div>
+                        <div class="z-10 flex items-center bg-sap-blue shadow-xl w-10 h-10 rounded-full">
+                            <h1 class="mx-auto text-white font-semibold text-lg">2</h1>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg md:w-5/12">
+                            <h3 class="font-bold text-lg text-sap-blue mb-2">Estructuras Organizativas y Datos Maestros</h3>
+                            <p class="text-sm text-gray-600">Domina la creación y configuración de la Sociedad CO, Centros de Costo/Beneficio, Clases de Costo y Órdenes Internas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="mb-8 flex md:justify-between items-center w-full md:flex-row-reverse">
+                        <div class="md:w-5/12"></div>
+                        <div class="z-10 flex items-center bg-sap-blue shadow-xl w-10 h-10 rounded-full">
+                            <h1 class="mx-auto text-white font-semibold text-lg">3</h1>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg md:w-5/12">
+                            <h3 class="font-bold text-lg text-sap-blue mb-2">Contabilidad de Centros de Costo y Órdenes</h3>
+                            <p class="text-sm text-gray-600">Aprende a planificar, registrar y analizar costos en centros de costo y órdenes internas, incluyendo ciclos de distribución y subreparto.</p>
+                        </div>
+                    </div>
+
+                     <!-- Etapa 4 -->
+                    <div class="mb-8 flex md:justify-between items-center w-full">
+                        <div class="md:w-5/12"></div>
+                        <div class="z-10 flex items-center bg-sap-blue shadow-xl w-10 h-10 rounded-full">
+                            <h1 class="mx-auto text-white font-semibold text-lg">4</h1>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg md:w-5/12">
+                            <h3 class="font-bold text-lg text-sap-blue mb-2">Controlling de Costos del Producto (CO-PC)</h3>
+                            <p class="text-sm text-gray-600">Sumérgete en la planificación de costos del producto, cálculo del costo y análisis de rentabilidad (CO-PA).</p>
+                        </div>
+                    </div>
+
+                     <!-- Etapa 5 -->
+                    <div class="mb-8 flex md:justify-between items-center w-full md:flex-row-reverse">
+                        <div class="md:w-5/12"></div>
+                        <div class="z-10 flex items-center bg-accent-green shadow-xl w-10 h-10 rounded-full">
+                            <h1 class="mx-auto text-white font-semibold text-lg">5</h1>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg md:w-5/12">
+                            <h3 class="font-bold text-lg text-accent-green mb-2">Práctica y Simulacros</h3>
+                            <p class="text-sm text-gray-600">Aplica todo lo aprendido en un sistema de pruebas (SAP Live Access) y realiza exámenes de simulación para medir tu nivel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Materiales de estudio recomendados -->
+        <section id="recursos" class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Recursos Clave para tu Preparación</h2>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto">Combina estos materiales para una formación integral y efectiva.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- SAP Learning Hub -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-sap-blue mb-3">SAP Learning Hub</h3>
+                    <p class="text-gray-600 mb-4">La plataforma oficial de SAP. Acceso a todos los manuales, e-learnings y sistemas de práctica (Live Access).</p>
+                    <a href="https://learning.sap.com/" target="_blank" class="font-semibold text-accent-orange hover:underline">Visitar Learning Hub →</a>
+                </div>
+                <!-- SAP Press -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-sap-blue mb-3">SAP Press</h3>
+                    <p class="text-gray-600 mb-4">Libros de referencia esenciales como "Controlling with SAP S/4HANA" y guías de configuración.</p>
+                    <a href="https://www.sap-press.com/controlling" target="_blank" class="font-semibold text-accent-orange hover:underline">Explorar Libros →</a>
+                </div>
+                <!-- Cursos Online -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-sap-blue mb-3">Cursos Online (Udemy)</h3>
+                    <p class="text-gray-600 mb-4">Cursos prácticos y asequibles de instructores con experiencia real. Ideales para reforzar conceptos.</p>
+                    <a href="https://www.udemy.com/topic/sap-co/" target="_blank" class="font-semibold text-accent-orange hover:underline">Ver Cursos en Udemy →</a>
+                </div>
+                <!-- openSAP -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-sap-blue mb-3">openSAP</h3>
+                    <p class="text-gray-600 mb-4">Cursos online masivos y gratuitos (MOOCs) sobre S/4HANA y temas relacionados. Excelentes para los fundamentos.</p>
+                    <a href="https://open.sap.com/" target="_blank" class="font-semibold text-accent-orange hover:underline">Descubrir openSAP →</a>
+                </div>
+                <!-- Simuladores de Examen -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-sap-blue mb-3">Simuladores de Examen</h3>
+                    <p class="text-gray-600 mb-4">Plataformas que ofrecen bancos de preguntas muy similares a las del examen real. Crucial para la última etapa.</p>
+                    <a href="#" class="font-semibold text-accent-orange hover:underline">Encontrar Simuladores →</a>
+                </div>
+                <!-- SAP Community -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-bold text-sap-blue mb-3">SAP Community</h3>
+                    <p class="text-gray-600 mb-4">Foros oficiales para resolver dudas, leer blogs de expertos y conectar con otros profesionales del ecosistema SAP.</p>
+                    <a href="https://community.sap.com/" target="_blank" class="font-semibold text-accent-orange hover:underline">Unirse a la Comunidad →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Consejos para aprobar -->
+        <section class="bg-light-gray py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Consejos de Oro para Aprobar el Examen</h2>
+                </div>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                    <div class="bg-accent-green text-white p-6 rounded-lg shadow-lg">
+                        <h4 class="font-bold text-lg mb-2">Planifica tu estudio</h4>
+                        <p class="text-sm">Dedica entre 2 y 4 meses de estudio constante. Crea un calendario y cúmplelo. La consistencia es más efectiva que los maratones de estudio.</p>
+                    </div>
+                    <div class="bg-accent-green text-white p-6 rounded-lg shadow-lg">
+                        <h4 class="font-bold text-lg mb-2">Combina Teoría y Práctica</h4>
+                        <p class="text-sm">No te limites a leer. Realiza cada ejercicio de los manuales en un sistema SAP. La memoria muscular es clave en la configuración.</p>
+                    </div>
+                    <div class="bg-accent-green text-white p-6 rounded-lg shadow-lg">
+                        <h4 class="font-bold text-lg mb-2">Enfócate en los Porcentajes</h4>
+                        <p class="text-sm">Revisa la guía oficial del examen y dedica más tiempo a los temas con mayor peso porcentual. Optimiza tu esfuerzo.</p>
+                    </div>
+                     <div class="bg-accent-green text-white p-6 rounded-lg shadow-lg">
+                        <h4 class="font-bold text-lg mb-2">Cuidado con las Preguntas Trampa</h4>
+                        <p class="text-sm">Lee cada pregunta y sus opciones con mucho cuidado. A menudo, la diferencia entre la respuesta correcta y la incorrecta es una sola palabra.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Testimonios -->
+        <section class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Historias de Éxito</h2>
+                <p class="text-gray-600 mt-4 max-w-3xl mx-auto">Personas como tú ya lo han conseguido. Inspírate con sus historias.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-xl border-l-4 border-sap-gold">
+                    <p class="text-gray-600 italic mb-4">"La certificación no solo validó mis conocimientos, sino que me abrió las puertas a un proyecto internacional en S/4HANA. La inversión de tiempo y dinero valió la pena al 100%."</p>
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/50x50/E76500/FFFFFF?text=MJ" alt="Foto de Maria J." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-gray-800">Maria J.</p>
+                            <p class="text-sm text-gray-500">Consultora SAP CO Senior</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white p-8 rounded-lg shadow-xl border-l-4 border-sap-gold">
+                    <p class="text-gray-600 italic mb-4">"Venía del mundo de las finanzas y quería dar el salto a la consultoría. La ruta de aprendizaje que seguí, basada en los manuales y mucha práctica, fue clave para aprobar al primer intento."</p>
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/50x50/00549F/FFFFFF?text=LR" alt="Foto de Luis R." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-gray-800">Luis R.</p>
+                            <p class="text-sm text-gray-500">Ex-Controller, ahora Consultor SAP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ -->
+        <section id="faq" class="bg-light-gray py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Preguntas Frecuentes</h2>
+                    <p class="text-gray-600 mt-4 max-w-3xl mx-auto">Resolvemos tus dudas más comunes sobre el proceso de certificación.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4" id="faq-accordion">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left font-semibold text-gray-800">
+                            <span>¿Cuánto cuesta la certificación SAP CO?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-5 pt-0 text-gray-600">El costo del examen varía por país, pero suele rondar los 500 USD/EUR. Adicionalmente, considera el costo de los materiales, como la suscripción a SAP Learning Hub (que incluye intentos de examen) o el acceso a sistemas de práctica.</p>
+                        </div>
+                    </div>
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left font-semibold text-gray-800">
+                            <span>¿Dónde puedo practicar con un sistema SAP?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-5 pt-0 text-gray-600">La mejor opción es a través de <strong>SAP Live Access</strong>, incluido en la suscripción a SAP Learning Hub. Te da acceso a sistemas S/4HANA preconfigurados para realizar los ejercicios de los manuales oficiales.</p>
+                        </div>
+                    </div>
+                    <!-- Pregunta 3 -->
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left font-semibold text-gray-800">
+                            <span>¿Qué pasa si repruebo el examen?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-5 pt-0 text-gray-600">SAP permite hasta 3 intentos por cada versión del examen. Si repruebas, analiza tu informe de resultados para ver tus áreas débiles, refuerza esos temas y vuelve a intentarlo. La suscripción a Certification Hub (CER006) incluye 6 intentos de examen al año.</p>
+                        </div>
+                    </div>
+                     <!-- Pregunta 4 -->
+                    <div class="bg-white rounded-lg shadow-md">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left font-semibold text-gray-800">
+                            <span>¿Cómo se mantiene vigente la certificación?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-5 pt-0 text-gray-600">Para mantener tu certificación de S/4HANA Cloud, debes completar evaluaciones ("assessments") periódicas a través de SAP Learning Hub. Para la certificación On-Premise, se recomienda mantenerse actualizado, pero no hay un proceso de recertificación obligatorio tan estricto, aunque es aconsejable certificarse en nuevas versiones cada ciertos años.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Call to Action final -->
+        <section id="contacto" class="bg-sap-blue">
+            <div class="container mx-auto px-6 py-20 text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">¡Da el primer paso hacia tu futuro como experto en SAP CO!</h2>
+                <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto">Tu carrera como consultor SAP de alto nivel empieza hoy. ¿Estás listo para el desafío?</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#" class="bg-sap-gold text-sap-blue px-8 py-4 rounded-full hover:opacity-90 transition duration-300 font-bold text-lg inline-block shadow-lg w-full sm:w-auto">Descargar Guía Rápida en PDF</a>
+                    <a href="#" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full hover:bg-white hover:text-sap-blue transition duration-300 font-bold text-lg inline-block w-full sm:w-auto">Suscribirme a Novedades</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Guía de Certificación SAP CO. Todos los derechos reservados.</p>
+            <p class="text-sm text-gray-400 mt-2">Este sitio es una guía no oficial y no está afiliado con SAP SE. SAP, S/4HANA y otros productos de SAP son marcas registradas de SAP SE en Alemania y otros países.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script para menú móvil
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Script para el acordeón de FAQ
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('svg');
+                
+                // Cerrar otros acordeones abiertos
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    if (item !== content) {
+                        item.style.maxHeight = null;
+                        item.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+                    }
+                });
+
+                // Abrir/cerrar el actual
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.classList.remove('rotate-180');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
